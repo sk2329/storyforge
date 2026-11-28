@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="parchment">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StoryForge AI — Literary Story &amp; Pixel Spirit Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ===================================================================
+       AUTHENTICATION GATEWAY (LOGIN & SIGN UP PAGES)
+       =================================================================== -->
+  <div id="authShell" class="auth-shell">
+    <div class="auth-theme-float">
+      <button type="button" class="btn btn-sm" id="authThemeToggleBtn" title="Toggle reading theme">🌙 Midnight Ink</button>
+    </div>
+
+    <div class="auth-card">
+      <!-- Left Editorial Showcase -->
+      <div class="auth-showcase">
+        <div class="auth-brand-hero">
+          <div class="auth-brand-row">
+            <div class="auth-logo-mark">S</div>
+            <div>
+              <h2>StoryForge AI</h2>
+              <span>Interactive Literary &amp; Sprite Studio</span>
+            </div>
+          </div>
+
+          <h1 class="auth-hero-headline">
+            Craft unforgettable stories &amp; <em>living pixel spirits.</em>
+          </h1>
+          <p class="auth-hero-sub">
+            Shape complex characters, summon unique 16-bit Pixel Spirits directly from their traits, compose multi-act fiction, and refine every line with editorial precision.
+          </p>
+        </div>
+
+        <div>
+          <div class="auth-spirit-parade">
+            <div class="parade-label">
+              <span>Live Pixel Spirit Engine</span>
+              <span>16×16 Forge</span>
+            </div>
+            <div class="parade-grid">
+              <div class="parade-item">
+                <canvas id="authSpirit1" width="16" height="16"></canvas>
+                <strong>Lyra Thorne</strong>
+                <span>Star-Archivist</span>
+              </div>
+              <div class="parade-item">
+                <canvas id="authSpirit2" width="16" height="16"></canvas>
+                <strong>Magister Vane</strong>
+                <span>Chancellor</span>
+              </div>
+              <div class="parade-item">
+                <canvas id="authSpirit3" width="16" height="16"></canvas>
+                <strong>Jack Callahan</strong>
+                <span>Noir Sleuth</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="auth-feature-pills">
+            <span>✦ Pixel Spirit Forge</span>
+            <span>✦ Inline Story Editor</span>
+            <span>✦ AI Prose Refiner</span>
+            <span>✦ Personal Library</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Login / Sign Up Forms -->
+      <div class="auth-form-pane">
+        <div class="auth-switcher" role="tablist">
+          <button type="button" class="auth-switch-btn active" id="showLoginTabBtn">Log In</button>
+          <button type="button" class="auth-switch-btn" id="showSignupTabBtn">Sign Up</button>
+        </div>
+
+        <!-- LOGIN PAGE -->
+        <section id="loginView" aria-label="Login Page">
+          <h2 class="auth-heading">Welcome back, author.</h2>
+          <p class="auth-subheading">Sign in to access your saved manuscripts, characters, and Pixel Spirits.</p>
+
+          <form id="loginForm" class="auth-form" novalidate>
+            <div id="loginError" class="auth-error hidden"></div>
+
+            <div>
+              <label for="loginEmail">Email Address</label>
+              <input type="email" id="loginEmail" placeholder="author@storyforge.studio" autocomplete="email" required>
+            </div>
+
+            <div>
+              <label for="loginPassword">Password</label>
+              <div class="input-wrap">
+                <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required>
+                <button type="button" class="input-toggle-eye" data-toggle-pw="loginPassword" aria-label="Toggle password visibility">👁</button>
+              </div>
+            </div>
+
+            <div class="auth-row-meta">
+              <label class="checkbox-inline">
+                <input type="checkbox" id="rememberMeCheck" checked>
+                Keep me signed in
+              </label>
+              <button type="button" class="link-btn" id="fillDemoLoginBtn">Fill Demo Account</button>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="padding:0.78rem 1rem; font-size:0.92rem;">
+              Enter Story Studio →
+            </button>
+          </form>
+
+          <div class="auth-divider">or start instantly</div>
+          <button type="button" class="btn" id="guestAccessBtn" style="width:100%;">
+            ✦ Continue as Guest Author
+          </button>
+
+          <p class="auth-footer-link">
+            New to StoryForge AI?
+            <button type="button" class="link-btn" id="goToSignupLink">Create an account</button>
+          </p>
+        </section>
+
+        <!-- SIGN UP PAGE -->
+        <section id="signupView" class="hidden" aria-label="Sign Up Page">
+          <h2 class="auth-heading">Create your studio.</h2>
+          <p class="auth-subheading">Open a personal workspace to forge stories, edit drafts, and save Pixel Spirits.</p>
+
+          <form id="signupForm" class="auth-form" novalidate>
+            <div id="signupError" class="auth-error hidden"></div>
+
+            <div>
+              <label for="signupName">Author / Pen Name</label>
+              <input type="text" id="signupName" placeholder="e.g., Elena Vance" autocomplete="name" required>
+            </div>
+
+            <div>
+              <label for="signupEmail">Email Address</label>
+              <input type="email" id="signupEmail" placeholder="elena@storyforge.studio" autocomplete="email" required>
+            </div>
+
+            <div>
+              <label for="signupPassword">Password</label>
+              <div class="input-wrap">
+                <input type="password" id="signupPassword" placeholder="At least 6 characters" autocomplete="new-password" required>
+                <button type="button" class="input-toggle-eye" data-toggle-pw="signupPassword" aria-label="Toggle password visibility">👁</button>
+              </div>
+              <div class="strength-meter">
+                <div class="strength-bars">
+                  <div class="strength-bar" id="sb1"></div>
+                  <div class="strength-bar" id="sb2"></div>
+                  <div class="strength-bar" id="sb3"></div>
+                  <div class="strength-bar" id="sb4"></div>
+                </div>
+                <span class="strength-label" id="strengthLabel">Too short</span>
+              </div>
+            </div>
+
+            <div>
+              <label for="signupConfirm">Confirm Password</label>
+              <div class="input-wrap">
+                <input type="password" id="signupConfirm" placeholder="Re-enter your password" autocomplete="new-password" required>
+                <button type="button" class="input-toggle-eye" data-toggle-pw="signupConfirm" aria-label="Toggle password visibility">👁</button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="padding:0.78rem 1rem; font-size:0.92rem;">
+              ✦ Create Account &amp; Enter Studio
+            </button>
+          </form>
+
+          <p class="auth-footer-link">
+            Already have an account?
+            <button type="button" class="link-btn" id="goToLoginLink">Sign in instead</button>
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MAIN STORYFORGE STUDIO WORKSPACE
+       =================================================================== -->
+  <div id="appShell" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">S</div>
+        <div class="brand-text">
+          <h1>StoryForge AI</h1>
+          <span>Character, Theme, Genre &amp; Pixel Spirit Studio</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="mode-pill" id="engineStatusBtn" title="Configure AI Engine">
+          <span class="status-dot" id="engineDot"></span>
+          <span id="engineLabel">StoryForge Narrative-v1</span>
+        </button>
+        <button type="button" class="btn btn-sm" id="themeToggleBtn" title="Toggle reading theme">
+          🌙 Midnight Ink
+        </button>
+
+        <div class="user-menu-wrap">
+          <button type="button" class="user-pill" id="userMenuBtn" aria-expanded="false">
+            <span class="user-avatar-badge" id="userAvatarInitial">A</span>
+            <span id="userDisplayName">Author</span>
+            <span style="font-size:0.7rem; color:var(--text-muted);">▾</span>
+          </button>
+          <div class="user-dropdown" id="userDropdown">
+            <div class="user-dropdown-header">
+              <strong id="dropdownName">Author</strong>
+              <span id="dropdownEmail">author@storyforge.studio</span>
+            </div>
+            <button type="button" class="dropdown-item" id="openSpiritsTabMenuBtn">👾 Cast Pixel Spirits</button>
+            <button type="button" class="dropdown-item" id="openLibraryTabMenuBtn">📚 My Story Library</button>
+            <button type="button" class="dropdown-item" id="switchAccountBtn">🔄 Switch Account</button>
+            <button type="button" class="dropdown-item danger" id="logoutBtn">🚪 Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Left Studio Panel -->
+      <aside class="panel studio-panel" aria-label="Story Parameters">
+        <!-- 1. Characters & Pixel Spirits -->
+        <section class="section">
+          <div class="section-header">
+            <div class="section-title">
+              <span class="step-badge">1</span> Cast &amp; Spirits
+            </div>
+            <div style="display:flex; gap:0.35rem;">
+              <button type="button" class="btn btn-xs btn-ghost" id="surpriseCastBtn" title="Auto-fill characters for current genre">✨ Surprise Cast</button>
+              <button type="button" class="btn btn-xs" id="addCharacterBtn">+ Add</button>
+            </div>
+          </div>
+          <div class="character-list" id="characterList"></div>
+        </section>
+
+        <!-- 2. Themes -->
+        <section class="section">
+          <div class="section-header">
+            <div class="section-title">
+              <span class="step-badge">2</span> Themes &amp; Motifs
+            </div>
+            <span style="font-size:0.75rem; color:var(--text-muted);" id="themeCount">2 selected</span>
+          </div>
+          <div class="chip-grid" id="themeChips"></div>
+          <div class="custom-theme-row">
+            <input type="text" id="customThemeInput" placeholder="Add custom theme (e.g., Memory Decay)" maxlength="40">
+            <button type="button" class="btn btn-sm" id="addCustomThemeBtn">Add</button>
+          </div>
+        </section>
+
+        <!-- 3. Genre, Tone & Length -->
+        <section class="section">
+          <div class="section-header">
+            <div class="section-title">
+              <span class="step-badge">3</span> Genre &amp; Craft
+            </div>
+          </div>
+          <label>Genre</label>
+          <div class="chip-grid" id="genreChips" style="margin-bottom:0.85rem;"></div>
+
+          <div class="grid-2" style="margin-bottom:0.75rem;">
+            <div>
+              <label for="toneSelect">Narrative Tone</label>
+              <select id="toneSelect">
+                <option value="Atmospheric & Lyrical">Atmospheric &amp; Lyrical</option>
+                <option value="Tense & Fast-Paced">Tense &amp; Fast-Paced</option>
+                <option value="Melancholic & Poetic">Melancholic &amp; Poetic</option>
+                <option value="Witty & Satirical">Witty &amp; Satirical</option>
+                <option value="Gritty & Realistic">Gritty &amp; Realistic</option>
+              </select>
+            </div>
+            <div>
+              <label for="lengthSelect">Target Length</label>
+              <select id="lengthSelect">
+                <option value="flash">Flash (~300 words)</option>
+                <option value="short" selected>Short Story (~650 words)</option>
+                <option value="extended">Extended (~1,050 words)</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="settingInput">Setting or Opening Hook <span style="color:var(--text-muted); font-weight:400;">(optional)</span></label>
+          <textarea id="settingInput" placeholder="e.g., A flooded clocktower library at midnight where every book remembers its reader..."></textarea>
+        </section>
+
+        <!-- 4. AI Model & Narrative Controls -->
+        <section class="section">
+          <div class="section-header">
+            <div class="section-title">
+              <span class="step-badge">4</span> AI Model &amp; Perspective
+            </div>
+          </div>
+
+          <div style="margin-bottom:0.75rem;">
+            <label for="modelPresetSelect">AI Model</label>
+            <select id="modelPresetSelect">
+              <option value="builtin">StoryForge Narrative-v1 (Built-in Offline)</option>
+              <option value="gemini:gemini-2.5-flash">Gemini 2.5 Flash (Live API)</option>
+              <option value="gemini:gemini-2.5-pro">Gemini 2.5 Pro (Live API)</option>
+              <option value="openai:gpt-4o-mini">GPT-4o Mini (Live API)</option>
+              <option value="openai:custom">Custom OpenAI-Compatible...</option>
+            </select>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:0.8rem;">
+            <div>
+              <label for="povSelect">Point of View</label>
+              <select id="povSelect">
+                <option value="Third Person Limited">Third Person Limited</option>
+                <option value="First Person">First Person ("I")</option>
+                <option value="Third Person Omniscient">Third Person Omniscient</option>
+                <option value="Second Person">Second Person ("You")</option>
+              </select>
+            </div>
+            <div>
+              <label for="structureSelect">Story Structure</label>
+              <select id="structureSelect">
+                <option value="Classic 4-Act Arc">Classic 4-Act Arc</option>
+                <option value="In Medias Res">In Medias Res (Action First)</option>
+                <option value="Slow-Burn Mystery">Slow-Burn Mystery</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <div class="range-header">
+              <label for="tempSlider">Creativity (Temperature)</label>
+              <span class="range-readout" id="tempReadout">0.85 • Balanced</span>
+            </div>
+            <input type="range" id="tempSlider" min="0.2" max="1.2" step="0.05" value="0.85">
+          </div>
+        </section>
+
+        <!-- Generate Action -->
+        <div class="generate-bar">
+          <button type="button" class="btn btn-primary btn-generate" id="generateBtn">✦ Forge Short Story</button>
+          <div style="font-size:0.74rem; color:var(--text-muted); text-align:center;" id="engineHint">Instant synthesis active • Connect an API key anytime for live LLM streaming</div>
+        </div>
+      </aside>
+
+      <!-- Right Reader, Editor, Pixel Spirits & Library Canvas -->
+      <section class="panel canvas-panel" aria-label="Story Workspace">
+        <div class="canvas-tabs">
+          <div class="tab-group" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="reader">📖 Story Reader</button>
+            <button type="button" class="tab-btn" data-tab="spirits">👾 Pixel Spirits</button>
+            <button type="button" class="tab-btn" data-tab="blueprint">🧬 Blueprint</button>
+            <button type="button" class="tab-btn" data-tab="library">📚 Library (<span id="libraryCount">0</span>)</button>
+          </div>
+
+          <div class="story-actions" id="exportActions" style="display:none;">
+            <button type="button" class="btn btn-xs" id="skipAnimBtn" style="display:none;">⏩ Skip Reveal</button>
+            <button type="button" class="btn btn-xs btn-soft" id="toggleEditModeBtn">✏️ Edit Story</button>
+            <button type="button" class="btn btn-xs" id="undoBtn" disabled title="Undo last edit or refinement">↶ Undo</button>
+            <button type="button" class="btn btn-xs" id="redoBtn" disabled title="Redo edit">↷ Redo</button>
+            <button type="button" class="btn btn-xs" id="copyStoryBtn">📋 Copy</button>
+            <button type="button" class="btn btn-xs" id="exportMdBtn">⬇ .MD</button>
+            <button type="button" class="btn btn-xs" id="exportTxtBtn">⬇ .TXT</button>
+            <button type="button" class="btn btn-xs" id="printBtn">🖨 PDF</button>
+          </div>
+        </div>
+
+        <!-- Reader Typography Controls -->
+        <div class="typography-bar" id="typographyBar">
+          <div class="typo-group">
+            <span style="font-weight:700; color:var(--text-secondary);">Typography:</span>
+            <select id="proseFontSelect" aria-label="Reading font">
+              <option value="'Newsreader', Georgia, serif">Newsreader (Editorial)</option>
+              <option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond (Classic)</option>
+              <option value="'Lora', Georgia, serif">Lora (Literary Serif)</option>
+              <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans (Modern)</option>
+            </select>
+            <select id="proseSizeSelect" aria-label="Reading size">
+              <option value="1.02rem">Compact</option>
+              <option value="1.12rem" selected>Standard</option>
+              <option value="1.24rem">Large</option>
+            </select>
+            <button type="button" class="btn btn-xs btn-soft" id="dropCapToggleBtn" title="Toggle decorative drop cap">Drop Cap: On</button>
+          </div>
+          <span id="revisionBadge" class="badge badge-neutral hidden">Rev v1</span>
+        </div>
+
+        <!-- TAB 1: READER & EDITOR -->
+        <div class="tab-content active" id="tab-reader">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-emblem">✒️</div>
+            <h2>Every great tale begins with a spark.</h2>
+            <p>
+              Define your cast of characters, customize their <strong>Pixel Spirits</strong> on the left, weave in themes and genre—or launch instantly with a literary preset below.
+            </p>
+            <div class="quick-starters">
+              <button type="button" class="btn btn-sm preset-btn" data-preset="fantasy">🐉 Clockwork Fantasy</button>
+              <button type="button" class="btn btn-sm preset-btn" data-preset="scifi">🚀 Deep Space Sci-Fi</button>
+              <button type="button" class="btn btn-sm preset-btn" data-preset="noir">🕵️ Rain-Slicked Noir</button>
+              <button type="button" class="btn btn-sm preset-btn" data-preset="horror">🕯️ Gothic Horror</button>
+            </div>
+          </div>
+
+          <article class="story-article" id="storyArticle" style="display:none;">
+            <div class="story-meta-top" id="storyBadges"></div>
+            <h2 class="story-title" id="storyTitle"></h2>
+            <div class="story-subtitle">
+              <span id="storyCastSummary"></span>
+              <span id="storyStats"></span>
+            </div>
+
+            <!-- Live Cast Pixel Spirits Strip -->
+            <div class="cast-spirits-strip" id="castSpiritsStrip"></div>
+
+            <!-- Direct Inline Editor Panel -->
+            <div class="editor-panel hidden" id="storyEditorPanel">
+              <div class="editor-toolbar">
+                <span style="font-size:0.82rem; font-weight:800; color:var(--accent);">✏️ Direct Manuscript Editor</span>
+                <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-xs" id="addEditorParaBtn">+ Paragraph</button>
+                  <button type="button" class="btn btn-xs" id="addEditorBreakBtn">+ Scene Break</button>
+                  <button type="button" class="btn btn-xs btn-ghost" id="cancelEditBtn">Cancel</button>
+                  <button type="button" class="btn btn-xs btn-primary" id="saveEditBtn">✓ Apply Changes</button>
+                </div>
+              </div>
+              <label for="editorTitleInput">Story Title</label>
+              <input type="text" id="editorTitleInput" class="editor-title-input">
+              <div class="editor-para-list" id="editorParaList"></div>
+            </div>
+
+            <!-- Story Body -->
+            <div class="story-body has-dropcap" id="storyBody"></div>
+
+            <!-- Editing & Refining Studio -->
+            <div class="refinement-studio" id="refinementStudio" style="display:none;">
+              <div class="refine-header">
+                <span class="refine-header-title">✨ Edit &amp; Refine Studio</span>
+                <div style="display:flex; gap:0.4rem;">
+                  <button type="button" class="btn btn-xs" id="regenerateBtn">↻ Regenerate</button>
+                  <button type="button" class="btn btn-xs btn-primary" id="saveStoryBtn">🔖 Save to Library</button>
+                </div>
+              </div>
+
+              <div class="refine-actions-row">
+                <button type="button" class="btn btn-xs btn-soft refine-preset-btn" data-refine="imagery">✨ Polish Imagery</button>
+                <button type="button" class="btn btn-xs btn-soft refine-preset-btn" data-refine="dialogue">💬 Sharpen Dialogue</button>
+                <button type="button" class="btn btn-xs btn-soft refine-preset-btn" data-refine="tension">⚡ Deepen Tension</button>
+                <button type="button" class="btn btn-xs btn-soft refine-preset-btn" data-refine="concise">✂️ Tighten Prose</button>
+                <button type="button" class="btn btn-xs btn-soft refine-preset-btn" data-refine="expand">📜 Expand Ending</button>
+                <button type="button" class="btn btn-xs" id="continueBtn">➕ Continue Epilogue</button>
+                <button type="button" class="btn btn-xs" id="toggleTwistBtn">🌀 Inject Plot Twist</button>
+              </div>
+
+              <div class="refine-prompt-row">
+                <input type="text" id="customRefineInput" placeholder="Custom refine instruction (e.g., Make the atmosphere stormier, sharpen Vane's warning)...">
+                <button type="button" class="btn btn-primary btn-sm" id="applyCustomRefineBtn">Refine</button>
+              </div>
+
+              <div class="twist-input-wrap hidden" id="twistBox">
+                <input type="text" id="twistInput" placeholder="Describe a plot twist (leave blank for a surprise twist)...">
+                <button type="button" class="btn btn-primary btn-sm" id="applyTwistBtn">Weave Twist</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- TAB 2: PIXEL SPIRITS GALLERY -->
+        <div class="tab-content" id="tab-spirits">
+          <div style="max-width:960px; margin:0 auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.1rem; flex-wrap:wrap; gap:0.6rem;">
+              <div>
+                <h3 style="font-family:var(--font-display); font-size:1.6rem; font-weight:700;">Character Pixel Spirits</h3>
+                <p style="font-size:0.85rem; color:var(--text-secondary);">
+                  Each character is forged into an animated 16×16 Pixel Spirit from their name, role, traits, and genre. Click any spirit to customize or paint pixels.
+                </p>
+              </div>
+              <button type="button" class="btn btn-sm btn-soft" id="rerollAllSpiritsBtn">🎲 Regenerate All Spirits</button>
+            </div>
+            <div class="spirit-gallery-grid" id="spiritGalleryGrid"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: BLUEPRINT -->
+        <div class="tab-content" id="tab-blueprint">
+          <div style="max-width:840px; margin:0 auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem; flex-wrap:wrap; gap:0.5rem;">
+              <div>
+                <h3 style="font-family:var(--font-display); font-size:1.55rem; font-weight:700;">Compiled AI Prompt Blueprint</h3>
+                <p style="font-size:0.84rem; color:var(--text-secondary);">Live structured prompt payload synthesized from your characters, themes, and genre settings.</p>
+              </div>
+              <button type="button" class="btn btn-sm" id="copyPromptBtn">📋 Copy Prompt</button>
+            </div>
+            <div class="blueprint-box" id="blueprintContent"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: LIBRARY -->
+        <div class="tab-content" id="tab-library">
+          <div style="max-width:960px; margin:0 auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.5rem;">
+              <div>
+                <h3 style="font-family:var(--font-display); font-size:1.55rem; font-weight:700;">Saved Story Archive</h3>
+                <p style="font-size:0.84rem; color:var(--text-secondary);">Manuscripts saved to your author account in local browser storage.</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-ghost" id="clearLibraryBtn">Clear All</button>
+            </div>
+            <div class="library-grid" id="libraryGrid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===================================================================
+       PIXEL SPIRIT WORKSHOP MODAL
+       =================================================================== -->
+  <div class="modal-backdrop" id="spiritModal" role="dialog" aria-modal="true" aria-labelledby="spiritModalTitle">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="spiritModalTitle">Pixel Spirit Forge</h3>
+          <p id="spiritModalSubtitle" style="font-size:0.8rem; color:var(--text-secondary);"></p>
+        </div>
+        <button type="button" class="remove-btn" id="closeSpiritModalBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="spirit-workshop-grid">
+        <div class="pixel-canvas-box">
+          <canvas id="spiritEditorCanvas" class="pixel-editor-surface" width="16" height="16"></canvas>
+          <div style="font-size:0.73rem; color:var(--text-muted); text-align:center;">
+            Click or drag on grid to paint/erase pixels
+          </div>
+
+          <div class="palette-swatches" id="paintSwatches"></div>
+
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap; justify-content:center; width:100%;">
+            <button type="button" class="btn btn-xs" id="spiritRerollBtn">🎲 Re-roll</button>
+            <button type="button" class="btn btn-xs" id="spiritResetAutoBtn">↺ Auto-Forge</button>
+            <button type="button" class="btn btn-xs btn-soft" id="spiritDownloadPngBtn">⬇ PNG</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:0.85rem;">
+          <div>
+            <label for="spiritArchetypeSelect">Spirit Archetype (Auto-detected from character traits)</label>
+            <select id="spiritArchetypeSelect">
+              <option value="auto">Auto-Detect from Character</option>
+              <option value="mage">Arcane Sage / Star-Archivist</option>
+              <option value="knight">Armored Warden / Knight</option>
+              <option value="rogue">Shadow Trickster / Hooded</option>
+              <option value="detective">Noir Sleuth / Investigator</option>
+              <option value="cyber">Cyber Runner / Neon Visor</option>
+              <option value="phantom">Gothic Phantom / Spirit</option>
+              <option value="noble">High Chancellor / Royal</option>
+              <option value="artificer">Clockwork Artificer</option>
+            </select>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="spiritHeadgearSelect">Headgear / Crown</label>
+              <select id="spiritHeadgearSelect">
+                <option value="auto">Auto</option>
+                <option value="none">None</option>
+                <option value="hood">Mystic Hood</option>
+                <option value="hat">Wizard / Brim Hat</option>
+                <option value="crown">Astral Crown</option>
+                <option value="visor">Cyber Visor</option>
+                <option value="halo">Spirit Halo</option>
+                <option value="horns">Shadow Horns</option>
+              </select>
+            </div>
+            <div>
+              <label for="spiritRelicSelect">Held Relic / Companion</label>
+              <select id="spiritRelicSelect">
+                <option value="auto">Auto</option>
+                <option value="none">None</option>
+                <option value="orb">Glowing Orb</option>
+                <option value="staff">Runed Staff</option>
+                <option value="blade">Star Blade</option>
+                <option value="book">Tome / Ledger</option>
+                <option value="wisp">Floating Wisp</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label>Spirit Color Palette</label>
+            <div class="color-inputs-row">
+              <div class="color-pick-field">
+                <input type="color" id="spiritColorPrimary" value="#6366f1">
+                <span>Cloak</span>
+              </div>
+              <div class="color-pick-field">
+                <input type="color" id="spiritColorAccent" value="#f59e0b">
+                <span>Accent</span>
+              </div>
+              <div class="color-pick-field">
+                <input type="color" id="spiritColorSkin" value="#f3cfb6">
+                <span>Skin</span>
+              </div>
+              <div class="color-pick-field">
+                <input type="color" id="spiritColorAura" value="#38bdf8">
+                <span>Aura</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="notice">
+            <strong>Live Spirit Sync:</strong> Your Pixel Spirit updates across character cards, the Pixel Spirits gallery, and your story's Cast header automatically.
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:0.2rem;">
+            <button type="button" class="btn btn-primary" id="doneSpiritModalBtn">✓ Save Pixel Spirit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       ENGINE SETTINGS MODAL
+       =================================================================== -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">AI Generation Engine</h3>
+        <button type="button" class="remove-btn" id="closeModalBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="notice">
+        <strong>Prototype Dual-Mode:</strong> Works out-of-the-box with the <em>Built-in Narrative Engine</em> (offline, zero keys required), or connect your own Gemini / OpenAI API key for live LLM generation &amp; story refining directly from your browser. Keys stay strictly in your local browser storage.
+      </div>
+      <div>
+        <label for="providerSelect">Engine Provider</label>
+        <select id="providerSelect">
+          <option value="builtin">Built-in Narrative Engine (Offline Demo)</option>
+          <option value="gemini">Google Gemini API (Live LLM)</option>
+          <option value="openai">OpenAI-Compatible API (Live LLM)</option>
+        </select>
+      </div>
+      <div id="apiFields" style="display:none; flex-direction:column; gap:0.75rem;">
+        <div>
+          <label for="apiKeyInput">API Key</label>
+          <input type="password" id="apiKeyInput" placeholder="Paste your API key...">
+        </div>
+        <div>
+          <label for="modelInput">Model Name</label>
+          <input type="text" id="modelInput" placeholder="e.g., gemini-2.5-flash or gpt-4o-mini">
+        </div>
+        <div id="endpointField" style="display:none;">
+          <label for="endpointInput">API Base URL</label>
+          <input type="text" id="endpointInput" value="https://api.openai.com/v1/chat/completions">
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:0.35rem;">
+        <button type="button" class="btn" id="cancelModalBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="saveSettingsBtn">Save Engine Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
